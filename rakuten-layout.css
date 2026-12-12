@@ -1,0 +1,90 @@
+/* Phone reading rhythm: preserve sentence content; let text wrap by phrase. */
+.story-card p,.shopee-guide p,.honest-restored p,.hero p.intro { line-break: strict; overflow-wrap: break-word; text-wrap: pretty; }
+.story-card #story-title,#stories h2 { line-height:1.42; }
+.story-card strong.story-marker { display:inline; font-weight:800; color:#674137; background:linear-gradient(transparent 64%,#f5d9ab 64%,#f5d9ab 92%,transparent 92%); }
+.honest-restored .honest-story p>span,.honest-restored .honest-story p strong span,.honest-restored .honest-story p strong { display:inline; }
+.honest-restored .honest-story p { line-height:1.8; }
+#ideas p.rk-example-label { margin:.35rem 0 .5rem; color:#75594e; font-size:.875rem; font-weight:650; }
+/* The story content lives inside a 9:16 mock, not below it. */
+.story-carousel { margin: .9rem 0 .4rem; --card-w:clamp(0px,75%,288px); }
+#stories .story-carousel-note { margin:.2rem 0 .7rem; color:#715348; text-align:center; font-size:.875rem; }
+#stories .story-slides { list-style:none; display:grid; grid-auto-flow:column; grid-auto-columns:var(--card-w); gap:12px; margin:0; padding:0 0 0 0; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:#d9ad9c transparent; }
+#stories .story-slides::after { content:""; width:0; margin-inline-start:-12px; padding-inline-start:max(calc((100vw - 288px) / 2),0px); grid-column:6; }
+#stories .story-slides:focus-visible { outline:2px solid #a55546; outline-offset:3px; border-radius:12px; }
+#stories .story-slide { margin:0; padding:.1rem 0 .55rem; min-width:0; scroll-snap-align:start; }
+.story-mock { box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; aspect-ratio:9 / 16; width:100%; margin:0; padding:5.5% 7%; border-radius:20px; border:1px solid #ebcdbd; background:linear-gradient(160deg,#fff8f1,#f4dfd4); color:#4f352d; box-shadow:0 4px 7px #82523a13; }
+.story-mock-bars { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; width:100%; margin:0 0 11%; }
+.story-mock-bars i { height:3px; background:#e7c6b8; border-radius:10px; }
+.story-mock-bars .filled { background:#aa6d5d; }
+.story-mock-count { display:inline-block; padding:.24em .7em; border:1px solid #e9cabb; border-radius:999px; background:#fff8f4; font-size:.875rem; font-weight:750; }
+.story-mock-art { width:78%; max-height:35%; min-height:0; margin:5% auto 3%; flex-shrink:1; }
+.story-mock-text { width:100%; margin-top:2%; }
+#stories .story-mock h3 { margin:0 auto .55em; font-size:clamp(.95rem,4.1vw,1.3rem); line-height:1.38; font-weight:800; color:#4f352d; text-wrap:balance; }
+#stories .story-mock p { margin:0; font-size:clamp(.875rem,3.65vw,1rem); line-height:1.6; color:#61473b; }
+.story-slide-controls { display:flex; align-items:center; justify-content:center; gap:.85rem; margin:.25rem 0 0; font-size:.875rem; }
+.story-slide-controls button { min-height:44px; padding:.35em .75em; border:1px solid #e7c9bb; border-radius:999px; background:#fff6ef; color:#694133; cursor:pointer; font:inherit; font-weight:750; }
+.story-slide-controls button:disabled { background:#faf3ef; color:#867871; cursor:default; }
+/* Match the supplied accordion: peach heading, chevron and an inside copy pill. */
+#ai .rk-prompt-card { display:block; margin:1.2rem 0; }
+#ai .rk-prompt-step { margin-bottom:.65rem; }
+#ai .rk-prompt-step strong { color:#684139; font-weight:800; }
+#ai .rk-prompt-step p { margin:.3rem 0 0!important; }
+#ai .rk-prompt-card details { background:#fff; border:2px solid #f8e8e1; border-radius:17px; overflow:hidden; margin:0; }
+#ai .rk-prompt-card summary { display:flex; justify-content:space-between; align-items:center; gap:.65rem; list-style:none; margin:0; padding: .94rem .9rem; background:#f9e9e2; color:#4f3730; font-size:1rem; line-height:1.5; }
+#ai .rk-prompt-card summary::-webkit-details-marker { display:none; }
+#ai .rk-chevron { width:.58rem; height:.58rem; flex:0 0 .58rem; margin-right:.18rem; margin-top:-.2rem; border:solid #a95a4c; border-width:0 2px 2px 0; transform:rotate(45deg); }
+#ai details[open] .rk-chevron { transform:rotate(225deg); margin-top:.25rem; }
+#ai summary:focus-visible { outline:2px solid #a55546; outline-offset:-3px; }
+.rk-prompt-body { padding:.85rem .9rem 1rem; }
+#ai .rk-prompt-body button.copy { margin:0; border:0; border-radius:999px; padding:.45rem .85rem; background:#a85448; color:white; font-size:.9375rem; font-weight:750; }
+#ai .rk-prompt-body pre { display:block; margin:.85rem 0 0; padding:0; background:transparent; border:none; color:#473631; font:inherit; font-size:1rem; line-height:1.9; white-space:pre-wrap; overflow-wrap:anywhere; line-break:strict; }
+.story-carousel { container-type:inline-size; }
+#stories .story-slides { position:relative; }
+#stories .story-slides::after { width:max(25cqw,calc(100cqw - 288px)); padding-inline-start:0; }
+
+.rk-gen-photo { margin:.85rem 0 1rem!important; }
+.rk-gen-photo img { display:block; width:100%; height:auto; max-width:100%; border-radius:14px; object-fit:contain; }
+
+/* Show the four actual reel beats without repeating them in another diagram. */
+#reel .reel-step-rail { display:grid; gap:.55rem; list-style:none; margin:.95rem 0 1.1rem; padding:0; }
+#reel .reel-step-rail li { display:grid; grid-template-columns:2.55rem minmax(0,1fr); align-items:start; gap:.75rem; padding:.75rem; margin:0; border-radius:13px; border:1px solid #ebd4c8; background:#fff7f1; }
+.reel-step-icon { display:grid; place-items:center; width:2.55rem; aspect-ratio:1; border-radius:10px; background:#f7e3d8; color:#825243; }
+.reel-step-icon svg { width:1.6rem; }
+#reel .reel-step-label { margin:0 0 .2rem; color:#8a4c3b; font-size:.75rem; font-weight:800; letter-spacing:.09em; }
+#reel .reel-step-text h3 { margin:0; color:#513930; font-size:1.06rem; font-weight:800; line-height:1.43; text-wrap:balance;}
+#reel .reel-step-desc { margin:.3rem 0 0; color:#62473e; font-size:.9375rem; line-height:1.58; text-wrap:pretty; }
+#reel .reel-step-desc span { display:inline-block; max-width:100%; }
+.rk-intro-lines .intro { text-wrap:balance; margin:.35em auto; }
+#ideas .rk-idea-item > span { display:block; margin:0; font-weight:inherit; color:inherit; }
+.story-carousel { --card-w:min(52.5%,202px); }
+#stories .story-slides::after { width:max(47.5cqw,calc(100cqw - 202px)); padding-inline-start:0; }
+#stories .story-mock { border-radius:14px; padding-inline:6%; }
+#stories .story-mock-count { font-size:.8125rem; }
+#stories .story-mock h3 { font-size:clamp(.875rem,3.75vw,1.06rem); line-height:1.36; text-wrap:balance; }
+#stories .story-mock p { font-size:.875rem; line-height:1.5; text-wrap:pretty; }
+#stories .story-mock-art { max-height:31%; }
+#stories .story-mock-bars { margin-bottom:6%; }
+
+/* Japanese wraps: prefer phrase boundaries, then allow normal wrapping on unusually narrow viewports. */
+.page { line-break: strict; }
+.page :where(h1,h2,h3,p,li,summary,figcaption,small) { overflow-wrap: break-word; }
+.page :where(h1,h2,h3) { text-wrap: balance; }
+.page .rk-unit { display:inline-block; max-inline-size:100%; white-space:normal; vertical-align:baseline; word-break:normal; }
+.page .rk-summary-text { min-inline-size:0; }
+.page .rk-sentence { display:block; margin-block-start:.45em; }
+.page :where(.story-card,.honest-restored,.openchat,.edited-worries) p { text-wrap:pretty; }
+.page .honest-restored .honest-story :is(p>span,p strong span) { display:inline-block; max-inline-size:100%; vertical-align:baseline; }
+.page .honest-restored .honest-story p strong span { white-space:normal; }
+#stories .story-mock-text { min-inline-size:0; }
+#stories .story-mock .rk-unit { white-space:nowrap; }
+@media(max-width:350px) {
+  #stories .story-mock .rk-unit { white-space:normal; }
+}
+@media(max-width:350px) {
+  #stories .story-mock { min-height:0; padding-block:4%; }
+  #stories .story-mock-bars { margin-bottom:3%; }
+  #stories .story-mock-count { font-size:.75rem; }
+  #stories .story-mock-art { max-height:20%; margin:3% auto 1%; }
+  #stories .story-mock h3 { line-height:1.28; margin-bottom:.35em; }
+  #stories .story-mock p { line-height:1.36; }
+}
